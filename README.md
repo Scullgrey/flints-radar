@@ -1,63 +1,52 @@
-# flintsradar
+# Flint's Radar
 
-This is an [Expo](https://expo.dev) development-client app template for Solana Mobile wallets. It uses
-[@solana/kit](https://www.solanakit.com/) and [@wallet-ui/react-native-kit](https://wallet-ui.dev/) to connect to a
-mobile wallet, read account state, and run example wallet actions.
+A Solana token radar for Android. It surfaces tokens whose trading volume is spiking far above their normal hourly average, as swipeable cards: **Skip / Save / Swap on Jupiter**.
 
-## Technologies
+Built for the Solana Mobile hackathon (Long Tail track).
 
-- [@solana/kit](https://www.solanakit.com/)
-- [@wallet-ui/react-native-kit](https://wallet-ui.dev/)
-- [Expo](https://expo.dev)
-- [HeroUI Native](https://heroui.com/docs/native)
-- [Uniwind](https://uniwind.dev/) (Tailwind CSS for React Native)
+## Features
 
-## Included wallet flows
+- **Radar**: cards for Solana tokens with unusual volume, showing price, 1h/24h change, volume anomaly (x above hourly average), 24h range, 24h volume and market cap.
+- **Saved**: keep tokens and track the price change since you saved them.
+- **Wallet**: connect a Solana wallet through Mobile Wallet Adapter; shows address, network and SOL balance.
+- **Swap on Jupiter**: opens Jupiter with the token pre-selected.
+- **Filters**: anomaly threshold, minimum 24h volume and liquidity, number of cards.
 
-- Connect and disconnect a mobile wallet.
-- Read the connected account balance and recent activity for the selected cluster.
-- Show the connected wallet's primary `.skr` domain and a "Seeker verified" badge when it holds a Seeker Genesis Token.
-- Sign a message with the connected account.
-- Sign a memo transaction.
-- Sign a Solana Sign-In payload.
-- Sign and submit a memo transaction after checking the connected account can pay the transaction fee.
+## Data source
 
-## Get started
+All market data comes from the **CoinGecko API** (onchain DEX endpoints: pools, trending pools, tokens, OHLCV). Each card is labelled "Data by CoinGecko".
 
-1. Install dependencies.
+The CoinGecko API key is **not** stored in the app or in this repository. The app talks to a small Cloudflare Worker proxy that holds the key as a server-side secret and only forwards `/api/v3/onchain/`, `/api/v3/simple/` and `/api/v3/coins/` requests.
 
-   ```bash
-   npm install
-   ```
+## Wallet
 
-2. Build and run the Android development client.
+Wallet connection uses **Mobile Wallet Adapter** via `@wallet-ui/react-native-kit` and `@solana/kit`. The app runs on Solana mainnet. No private keys are handled by the app.
 
-   ```bash
-   npm run android
-   ```
+## Tech stack
 
-This template depends on native modules and `expo-dev-client`, so use a development build instead of Expo Go.
+Expo (React Native), Expo Router, TypeScript, nanostores, MMKV, `@solana/kit`, Mobile Wallet Adapter.
 
-You can start developing by editing the files inside the `src` directory. Expo Router routes live in `src/app`, and
-feature code lives in `src/features`.
+## Run locally
 
-## Wallet and network notes
+Mobile Wallet Adapter needs a development build (Expo Go is not supported).
 
-- Devnet and Testnet have default RPC URLs. Localhost and Mainnet are disabled until you add an RPC URL in
-  Settings > Cluster.
-- The `.skr` domain and Seeker Genesis Token lookups always read from mainnet through the public
-  `https://api.mainnet-beta.solana.com` RPC, whichever cluster is selected.
-- The app asks the selected mobile wallet to approve connection, message signing, sign-in, transaction signing, and
-  transaction submission requests.
-- The sign-and-send demo creates a Memo Program transaction with the text entered in the app. It checks the wallet
-  balance for the estimated fee before submitting.
+```
+npm install
+npx eas-cli build --platform android --profile development
+npx expo start --dev-client
+```
 
-## Learn more
+Install the development build on an Android phone, then connect it to the dev server.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Build a standalone APK
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Solana documentation](https://solana.com/docs): Learn how to build on Solana.
-- [Solana Kit documentation](https://www.solanakit.com/): Learn how to use the JavaScript SDK for Solana.
-- [Uniwind documentation](https://uniwind.dev/): Learn how to style your app with Tailwind CSS.
-- [Wallet UI documentation](https://wallet-ui.dev/): Learn how to build wallet-enabled Solana apps on web and mobile.
+```
+npx eas-cli build --platform android --profile preview
+```
+
+## Notes
+
+- Radar picks tokens from the most traded and trending Solana pools. Wrapped SOL and stablecoins are excluded.
+- If no token passes the strict filters, the radar falls back to the most active tokens so the screen is never empty.
+- For small, low-liquidity tokens Jupiter may not pre-fill the token in its swap page.
+- This app is informational and is not financial advice.
