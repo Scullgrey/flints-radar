@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { $filtersOpen } from './store'
@@ -10,7 +10,11 @@ export function Header() {
   return (
     <View style={[s.header, { paddingTop: insets.top + 10 }]}>
       <View style={s.logo}>
-        <Ionicons name="radio-outline" size={26} color={C.cyan} />
+               <Image
+          source={require('../../../assets/images/logo.png')}
+          style={{ width: '100%', height: '100%', borderRadius: 999 }}
+          resizeMode="cover"
+        />
       </View>
       <Text style={s.title}>FLINT'S RADAR</Text>
       <View style={s.badge}>

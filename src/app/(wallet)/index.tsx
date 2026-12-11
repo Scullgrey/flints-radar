@@ -45,6 +45,7 @@ export default function RadarScreen() {
     <View style={s.root}>
       <Header />
       <ScrollView
+        style={{ flex: 1 }}
         contentContainerStyle={s.content}
         refreshControl={<RefreshControl refreshing={loading && !!top} onRefresh={reload} tintColor={C.cyan} />}
       >
@@ -68,41 +69,47 @@ export default function RadarScreen() {
           </View>
         )}
 
-        {top && (
-          <>
-            <TokenCard token={top} />
-            <View style={s.actions}>
-              <ActionButton
-                label="Skip"
-                icon="arrow-back-outline"
-                onPress={() => setSkipped((p) => [...p, top.mint])}
-              />
-              <ActionButton
-                label="Save"
-                icon="bookmark-outline"
-                onPress={() =>
-                  saveToken({
-                    mint: top.mint,
-                    symbol: top.symbol,
-                    name: top.name,
-                    icon: top.icon,
-                    savedPrice: top.price,
-                    savedAt: Date.now(),
-                  })
-                }
-              />
-            </View>
-          </>
-        )}
+        {top && <TokenCard token={top} />}
       </ScrollView>
+
+      {top && (
+        <View style={s.actions}>
+          <ActionButton
+            label="Skip"
+            icon="arrow-back-outline"
+            onPress={() => setSkipped((p) => [...p, top.mint])}
+          />
+          <ActionButton
+            label="Save"
+            icon="bookmark-outline"
+            onPress={() =>
+              saveToken({
+                mint: top.mint,
+                symbol: top.symbol,
+                name: top.name,
+                icon: top.icon,
+                savedPrice: top.price,
+                savedAt: Date.now(),
+              })
+            }
+          />
+        </View>
+      )}
     </View>
   )
 }
 
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg },
-  content: { padding: 16, paddingBottom: 32 },
+  content: { padding: 16, paddingBottom: 16 },
   sub: { color: C.muted, textAlign: 'center', marginBottom: 14, fontSize: 15 },
-  actions: { flexDirection: 'row', gap: 12, marginTop: 18 },
+  actions: {
+    flexDirection: 'row',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 12,
+    backgroundColor: C.bg,
+  },
   empty: { color: C.muted, textAlign: 'center', marginTop: 50, fontSize: 16, lineHeight: 24 },
 })
