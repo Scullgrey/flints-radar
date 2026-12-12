@@ -71,6 +71,7 @@ export default function RadarScreen() {
 
         {top && <TokenCard token={top} />}
       </ScrollView>
+            {top && <Text style={s.source}>Data by CoinGecko</Text>}
 
       {top && (
         <View style={s.actions}>
@@ -112,4 +113,5 @@ const s = StyleSheet.create({
     backgroundColor: C.bg,
   },
   empty: { color: C.muted, textAlign: 'center', marginTop: 50, fontSize: 16, lineHeight: 24 },
+    source: { color: C.muted, fontSize: 12, textAlign: 'center', paddingTop: 8 },
 })

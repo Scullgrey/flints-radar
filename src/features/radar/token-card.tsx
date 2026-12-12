@@ -113,7 +113,7 @@ export function TokenCard({ token, saved }: { token: Token; saved?: SavedToken }
           <Ionicons name="repeat" size={22} color={C.text} />
           <Text style={s.swapText}>Swap on Jupiter</Text>
         </Pressable>
-        <Text style={s.source}>Data by CoinGecko</Text>
+                {saved ? <Text style={s.source}>Data by CoinGecko</Text> : null}
       </View>
     </View>
   )
