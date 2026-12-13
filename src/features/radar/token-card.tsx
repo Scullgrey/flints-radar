@@ -108,7 +108,7 @@ export function TokenCard({ token, saved }: { token: Token; saved?: SavedToken }
 
         <Pressable
           style={s.swap}
-          onPress={() => Linking.openURL(`https://jup.ag/swap/SOL-${token.mint}`)}
+                    onPress={() => Linking.openURL(`https://jup.ag/swap?sell=So11111111111111111111111111111111111111112&buy=${token.mint}`)}
         >
           <Ionicons name="repeat" size={22} color={C.text} />
           <Text style={s.swapText}>Swap on Jupiter</Text>
